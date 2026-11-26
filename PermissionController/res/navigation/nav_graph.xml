@@ -200,4 +200,9 @@
         android:name="com.android.permissioncontroller.cscopes.ContactScopesWrapperFragment"
         android:label="ContactScopes"/>
 
+    <fragment
+        android:id="@+id/call_log_scopes"
+        android:name="com.android.permissioncontroller.callscopes.CallLogScopesWrapperFragment"
+        android:label="CallLogScopes"/>
+
 </navigation>
