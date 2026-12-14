@@ -34,6 +34,9 @@ import com.android.permissioncontroller.permission.utils.v31.AdminRestrictedPerm
  * Permission settings screens and grant dialog. It also includes methods related to that mapping.
  */
 object PermissionMapping {
+    /** GraphiumOS: hidden in the platform SDK, so it can't be referenced as Manifest.permission. */
+    private const val OTHER_SENSORS_BACKGROUND = "android.permission.OTHER_SENSORS_BACKGROUND"
+
 
     private const val LOG_TAG = "PermissionMapping"
 
@@ -67,6 +70,10 @@ object PermissionMapping {
     private val PLATFORM_PERMISSION_GROUPS: MutableMap<String, MutableList<String>> = mutableMapOf()
 
     private val SPECIAL_RUNTIME_PERMISSIONS: MutableMap<String, String> = mutableMapOf()
+
+    // declared in frameworks/base/core/res/AndroidManifest.xml
+    const val WAKE_LOCK_PERMISSION_GROUP = "android.permission-group.WAKE_LOCK"
+    const val NFC_PERMISSION_GROUP = "android.permission-group.NFC"
     private val SPECIAL_RUNTIME_PERMISSION_GROUPS: MutableMap<String, MutableList<String>> = mutableMapOf()
 
     /** Set of groups that will be able to receive one-time grant */
@@ -224,11 +231,23 @@ object PermissionMapping {
 
         PLATFORM_PERMISSIONS[Manifest.permission.INTERNET] = Manifest.permission_group.NETWORK
         PLATFORM_PERMISSIONS[Manifest.permission.OTHER_SENSORS] = Manifest.permission_group.OTHER_SENSORS
+        // GraphiumOS: Sensors can be "only while using the app" (without the background permission)
+        PLATFORM_PERMISSIONS[OTHER_SENSORS_BACKGROUND] =
+            Manifest.permission_group.OTHER_SENSORS
 
         SPECIAL_RUNTIME_PERMISSIONS[Manifest.permission.INTERNET] =
             Manifest.permission_group.NETWORK
         SPECIAL_RUNTIME_PERMISSIONS[Manifest.permission.OTHER_SENSORS] =
             Manifest.permission_group.OTHER_SENSORS
+        SPECIAL_RUNTIME_PERMISSIONS[OTHER_SENSORS_BACKGROUND] =
+            Manifest.permission_group.OTHER_SENSORS
+
+        // GraphiumOS: WAKE_LOCK can be revoked by the user (granted by default)
+        PLATFORM_PERMISSIONS[Manifest.permission.WAKE_LOCK] = WAKE_LOCK_PERMISSION_GROUP
+        SPECIAL_RUNTIME_PERMISSIONS[Manifest.permission.WAKE_LOCK] = WAKE_LOCK_PERMISSION_GROUP
+        // GraphiumOS: NFC can be revoked by the user (granted by default)
+        PLATFORM_PERMISSIONS[Manifest.permission.NFC] = NFC_PERMISSION_GROUP
+        SPECIAL_RUNTIME_PERMISSIONS[Manifest.permission.NFC] = NFC_PERMISSION_GROUP
 
         for ((permission, permissionGroup) in PLATFORM_PERMISSIONS) {
             PLATFORM_PERMISSION_GROUPS.getOrPut(permissionGroup) { mutableListOf() }.add(permission)

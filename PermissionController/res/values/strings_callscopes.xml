@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_log_scopes">Call Log Scopes</string>
+    <string name="setup_call_log_scopes">Setup Call Log Scopes</string>
+
+    <string name="calllogscopes_enable">Enable Call Log Scopes</string>
+    <string name="calllogscopes_toast_all_calllog_permissions_denied">Call log permission is now denied</string>
+    <string name="calllogscopes_turn_off_confirmation">Turn off Call Log Scopes? All added scopes will be removed.</string>
+
+    <string name="calllogscopes_btn_add_call">Call</string>
+    <string name="calllogscopes_btn_add_contact">Contact</string>
+    <string name="calllogscopes_btn_add_number">Number</string>
+
+    <string name="calllogscopes_calls">Calls</string>
+    <string name="calllogscopes_contacts">Contacts</string>
+    <string name="calllogscopes_numbers">Numbers</string>
+
+    <string name="calllogscopes_pick_call">Pick a call</string>
+    <string name="calllogscopes_no_calls">Call log is empty</string>
+
+    <string name="calllogscopes_toast_contacts_app_not_found">Contacts app not found</string>
+    <plurals name="calllogscopes_toast_unknown_scope">
+        <item quantity="one">Unknown scope %1$s</item>
+        <item quantity="other">One or more scopes are unknown: %1$s</item>
+    </plurals>
+
+    <string name="calllogscopes_disabled_footer">Enabling Call Log Scopes will make this app assume that it has the Call log permission, despite not actually having it.\n\nIt will not be able to access any calls or add new ones, unless you explicitly allow read-only access to specific calls.</string>
+    <string name="calllogscopes_empty_footer">This app cannot access any calls unless you explicitly allow access.\n\nOptionally, you can allow read-only access to specific calls, or to all calls with a contact or a phone number.</string>
+
+    <string name="calllogscopes_allow_calllog_permission_blocked_msg">Turn off Call Log Scopes before allowing the Call log permission.</string>
+</resources>

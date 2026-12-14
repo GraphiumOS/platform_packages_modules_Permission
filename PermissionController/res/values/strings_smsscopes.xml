@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sms_scopes">SMS Scopes</string>
+    <string name="setup_sms_scopes">Setup SMS Scopes</string>
+
+    <string name="smsscopes_enable">Enable SMS Scopes</string>
+    <string name="smsscopes_toast_read_sms_permission_denied">Permission to read SMS is now denied</string>
+    <string name="smsscopes_turn_off_confirmation">Turn off SMS Scopes? All added scopes will be removed.</string>
+
+    <string name="smsscopes_btn_add_conversation">Conversation</string>
+    <string name="smsscopes_btn_own_messages">Own messages</string>
+
+    <string name="smsscopes_conversations">Conversations</string>
+    <string name="smsscopes_own_messages_category">Messages written by this app</string>
+
+    <string name="smsscopes_pick_conversation">Pick conversations</string>
+    <string name="smsscopes_no_conversations">There are no conversations</string>
+
+    <string name="smsscopes_disabled_footer">Enabling SMS Scopes will make this app assume that it has the permission to read SMS, despite not actually having it.\n\nIt will not be able to read any messages unless you explicitly allow read-only access to specific conversations, or to the messages it wrote itself. Sending and receiving SMS keep their own permissions.</string>
+    <string name="smsscopes_empty_footer">This app cannot read any messages unless you explicitly allow access.\n\nOptionally, you can allow read-only access to specific conversations, or to the messages that it wrote itself. MMS attachments can\'t be read.</string>
+
+    <string name="smsscopes_allow_sms_permission_blocked_msg">Turn off SMS Scopes before allowing the permission to read SMS.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="location_scopes">Location Scopes</string>
+    <string name="setup_location_scopes">Setup Location Scopes</string>
+
+    <string name="locscopes_enable">Enable Location Scopes</string>
+    <string name="locscopes_toast_location_permission_denied">Location permission is now denied</string>
+
+    <string name="locscopes_location">Location given to the app</string>
+    <string name="locscopes_location_summary"><xliff:g id="latitude">%1$s</xliff:g>, <xliff:g id="longitude">%2$s</xliff:g> (accuracy <xliff:g id="accuracy">%3$d</xliff:g> m)</string>
+    <string name="locscopes_location_not_set">Not set: the app gets no location</string>
+    <string name="locscopes_latitude">Latitude (−90 to 90)</string>
+    <string name="locscopes_longitude">Longitude (−180 to 180)</string>
+    <string name="locscopes_accuracy">Accuracy in meters</string>
+    <string name="locscopes_clear_location">Clear</string>
+    <string name="locscopes_invalid_location">Invalid location</string>
+
+    <string name="locscopes_disabled_footer">Enabling Location Scopes will make this app assume that it has the Location permission, despite not actually having it.\n\nIt will never get your real location. Instead, it gets the location that you set here, or no location at all.</string>
+    <string name="locscopes_enabled_footer">This app gets the location set above instead of your real location. Satellite (GNSS) status and geofences aren\'t available to it.</string>
+
+    <string name="locscopes_allow_location_permission_blocked_msg">Turn off Location Scopes before allowing the Location permission.</string>
+</resources>

@@ -91,6 +91,8 @@ class ContactScopesFragment : PackageExtraConfigFragment(), MenuProvider {
             createScopeTypeCategory(ContactScope.TYPE_CONTACT, R.string.cscopes_contacts),
             createScopeTypeCategory(ContactScope.TYPE_NUMBER, R.string.cscopes_numbers),
             createScopeTypeCategory(ContactScope.TYPE_EMAIL, R.string.cscopes_emails),
+            createScopeTypeCategory(ContactScope.TYPE_ALL_NUMBERS, R.string.cscopes_shared_for_all_numbers),
+            createScopeTypeCategory(ContactScope.TYPE_ALL_EMAILS, R.string.cscopes_shared_for_all_emails),
         )
 
         footer = createFooterPreference()
@@ -485,11 +487,30 @@ class ContactScopesFragment : PackageExtraConfigFragment(), MenuProvider {
         if (mainSwitch.parent == null) {
             val item = addMenuItem(R.string.cscopes_turn_off, menu)
             item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+            // GraphiumOS: share one kind of data for all contacts
+            addMenuItem(R.string.cscopes_menu_share_all_numbers, menu)
+            addMenuItem(R.string.cscopes_menu_share_all_emails, menu)
+        }
+    }
+
+    private fun addAllKindScope(type: Int) {
+        updateStorage {
+            if (it.getIds(type).isNotEmpty()) {
+                return@updateStorage false
+            }
+            if (it.count >= ContactScopesStorage.MAX_COUNT_PER_PACKAGE) {
+                toastManager.showToast(R.string.scopes_list_is_full)
+                return@updateStorage false
+            }
+            // the ID is unused for these scope types
+            addScope(it, type, 0L)
         }
     }
 
     override fun onMenuItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
+            R.string.cscopes_menu_share_all_numbers -> addAllKindScope(ContactScope.TYPE_ALL_NUMBERS)
+            R.string.cscopes_menu_share_all_emails -> addAllKindScope(ContactScope.TYPE_ALL_EMAILS)
             R.string.cscopes_turn_off -> {
                 val css = ContactScopesStorage.deserialize(getGosPackageState())
                 if (css.count == 0) {

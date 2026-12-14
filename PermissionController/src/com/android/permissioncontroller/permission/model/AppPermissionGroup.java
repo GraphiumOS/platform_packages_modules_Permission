@@ -396,7 +396,10 @@ public final class AppPermissionGroup implements Comparable<AppPermissionGroup> 
                     // the foregound permission's appOp. Hence we can only set it once we know the
                     // matching foreground permission.
                     // @see #allowAppOp
-                    if (context.getSystemService(AppOpsManager.class).unsafeCheckOpRaw(
+                    // GraphiumOS: Sensors (OTHER_SENSORS) has a background permission but no
+                    // runtime-permission app op, so there is nothing to look up for it.
+                    if (permission.getAppOp() != null
+                            && context.getSystemService(AppOpsManager.class).unsafeCheckOpRaw(
                             permission.getAppOp(), packageInfo.applicationInfo.uid,
                             packageInfo.packageName) == MODE_ALLOWED) {
                         backgroundPermission.setAppOpAllowed(true);
@@ -791,7 +794,11 @@ public final class AppPermissionGroup implements Comparable<AppPermissionGroup> 
      *
      * @return {@code true} iff app-op was changed
      */
-    private boolean setAppOpMode(@NonNull String op, int uid, int mode) {
+    private boolean setAppOpMode(String op, int uid, int mode) {
+        if (op == null) {
+            // GraphiumOS: permissions without an app op (Sensors) are only a permission grant
+            return false;
+        }
         int currentMode = mAppOps.unsafeCheckOpRaw(op, uid, mPackageInfo.packageName);
         if (currentMode == mode) {
             return false;

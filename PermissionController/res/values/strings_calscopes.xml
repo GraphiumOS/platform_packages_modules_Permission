@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_scopes">Calendar Scopes</string>
+    <string name="setup_calendar_scopes">Setup Calendar Scopes</string>
+
+    <string name="calscopes_enable">Enable Calendar Scopes</string>
+    <string name="calscopes_toast_all_calendar_permissions_denied">Calendar permission is now denied</string>
+    <string name="calscopes_turn_off_confirmation">Turn off Calendar Scopes? All added scopes will be removed.</string>
+
+    <string name="calscopes_btn_add_calendar">Calendar</string>
+    <string name="calscopes_btn_add_event">Event</string>
+
+    <string name="calscopes_calendars">Calendars</string>
+    <string name="calscopes_events">Events</string>
+
+    <string name="calscopes_pick_calendar">Pick calendars</string>
+    <string name="calscopes_pick_event">Pick events</string>
+    <string name="calscopes_no_calendars">There are no calendars</string>
+    <string name="calscopes_no_events">There are no events in the past week or the next 3 months</string>
+
+    <string name="calscopes_disabled_footer">Enabling Calendar Scopes will make this app assume that it has the Calendar permission, despite not actually having it.\n\nIt will not be able to access any calendars or events, or add new ones, unless you explicitly allow read-only access to specific calendars or events.</string>
+    <string name="calscopes_empty_footer">This app cannot access any calendars or events unless you explicitly allow access.\n\nOptionally, you can allow read-only access to whole calendars, or to specific events.</string>
+
+    <string name="calscopes_allow_calendar_permission_blocked_msg">Turn off Calendar Scopes before allowing the Calendar permission.</string>
+</resources>

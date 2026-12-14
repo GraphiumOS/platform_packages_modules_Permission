@@ -200,4 +200,24 @@
         android:name="com.android.permissioncontroller.cscopes.ContactScopesWrapperFragment"
         android:label="ContactScopes"/>
 
+    <fragment
+        android:id="@+id/sms_scopes"
+        android:name="com.android.permissioncontroller.smsscopes.SmsScopesWrapperFragment"
+        android:label="SmsScopes"/>
+
+    <fragment
+        android:id="@+id/location_scopes"
+        android:name="com.android.permissioncontroller.locscopes.LocationScopesWrapperFragment"
+        android:label="LocationScopes"/>
+
+    <fragment
+        android:id="@+id/calendar_scopes"
+        android:name="com.android.permissioncontroller.calscopes.CalendarScopesWrapperFragment"
+        android:label="CalendarScopes"/>
+
+    <fragment
+        android:id="@+id/call_log_scopes"
+        android:name="com.android.permissioncontroller.callscopes.CallLogScopesWrapperFragment"
+        android:label="CallLogScopes"/>
+
 </navigation>
